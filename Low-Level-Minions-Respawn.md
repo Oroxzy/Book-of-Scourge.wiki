@@ -1,9 +1,9 @@
 
 ### Low Level Minions Respawn:
 
-## 1. How to sniff
-1. Kill all NPCs multiple times to get every single spawn point and more accurate respawn timers.
-2. Maybe NPC spawns are in pools.
+## 1. Required
+You should know how to sniff and parse them to an sql file.
+Killing all NPCs multiple times to get every single spawn point and more accurate respawn timers is very important to get the best result.
 
 ## 2. Working with the gathered data
 In my case everything is in the database "scourge_low_level_minions". My VMaNGOS world database is "mangos".
