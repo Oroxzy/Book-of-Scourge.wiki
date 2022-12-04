@@ -26,7 +26,7 @@ you have to change it in the query or remove it.
 
 ![grafik](https://user-images.githubusercontent.com/357606/205441798-7393654b-bf97-47b4-8835-d374b1505d2f.png)
 
-Now we can work from this table to create usable ready to import .sql files for VMaNGOS.
+Now we can work from this table to create an importable .sql files for VMaNGOS.
 ```sql
 SET @SPAWNTIME_MIN = 300;
 SET @SPAWNTIME_MAX = 670;
@@ -50,7 +50,7 @@ Because these mobs respawn in groups at the same time we add them to creature_gr
 
 ![grafik](https://user-images.githubusercontent.com/357606/205442560-badeb19f-2a94-486b-b1a2-dd94a900fd98.png)
 
-We can use the "unixtimems" to partition the groups.
+We use the spawn time "unixtimems" column to partition the groups from each other.
 ```sql
 -- create groups for low level minions since they spawn in groups
 SELECT CONCAT('INSERT INTO `creature_groups` (`leader_guid`, `member_guid`, `dist`, `angle`, `flags`) VALUES (@NPC_MOUTH_OF_KELTHUZAD_GUID+', MIN(Minions.guid) OVER(PARTITION BY Minions.unixtimems), ', @NPC_LOW_LEVEL_MINION_GUID+', Minions.guid, ', 0, 0, 8);') creature_insert
