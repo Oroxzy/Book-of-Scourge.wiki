@@ -3,6 +3,8 @@
 
 Here i explain how i did the scourge invasion event low level minion respawn outside from the cities.
 
+![WoWScrnShot_120422_124644](https://user-images.githubusercontent.com/357606/205488599-c3c43a49-8441-4ff4-af8b-168b248ad453.jpg)
+
 ## 1. Required
 You should know how to sniff and parse them to an sql file.
 Killing all NPCs multiple times to get every single spawn point and more accurate respawn timers is very important to get the best result.
