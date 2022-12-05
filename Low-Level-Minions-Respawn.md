@@ -13,14 +13,30 @@ Killing all NPCs multiple times to get every single spawn point and more accurat
 In my case everything is in the database "scourge_low_level_minions". My VMaNGOS world database is "mangos".
 That means we can use the following query on "scourge_low_level_minions".
 ```sql
+-- Create a Low Level Minions Respawn View
 CREATE VIEW Minions AS
-SELECT creature_create2_time.unixtimems, creature.id, creature_template.name, creature.map, creature.zone_id, area_template.name AS areaname, creature.position_x, creature.position_y, creature.position_z, creature.orientation,
-	ROW_NUMBER() OVER(ORDER BY creature.zone_id, creature_create2_time.unixtimems, creature.position_x, creature.position_y) AS guid
+SELECT
+    creature_create2_time.unixtimems,
+    creature.id,
+    creature_template.name,
+    creature.map,
+    creature.zone_id,
+    area_template.name AS areaname,
+    creature.position_x,
+    creature.position_y,
+    creature.position_z,
+    creature.orientation,
+    ROW_NUMBER() OVER(ORDER BY creature.zone_id, creature_create2_time.unixtimems, creature.position_x, creature.position_y) AS guid
 FROM creature
 JOIN creature_create2_time ON creature.guid = creature_create2_time.guid
 JOIN mangos.creature_template ON creature_template.entry = creature.id
 JOIN mangos.area_template ON creature.zone_id = area_template.entry
-WHERE id IN (16438,16437,16422,16423)
+WHERE id IN (
+    16438,  -- Skeletal Trooper
+    16437,  -- Spectral Spirit
+    16422,  -- Skeletal Soldier
+    16423   -- Spectral Apparition
+)
 GROUP BY creature.map, creature.position_x, creature.position_y, creature.position_z
 ORDER BY creature.zone_id, creature_create2_time.unixtimems, creature.position_x, creature.position_y
 ```
@@ -39,7 +55,7 @@ SET @MOVEMENT_TYPE = 1;
 SET @PATCH_MIN = 9;
 SET @PATCH_MAX = 10;
 
--- create low level minions respawn
+-- Create a Low Level Minions Respawn File
 SELECT CONCAT('INSERT INTO `creature` (`guid`, `id`, `id2`, `id3`, `id4`, `map`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecsmin`, `spawntimesecsmax`, `wander_distance`, `health_percent`, `mana_percent`, `movement_type`, `spawn_flags`, `visibility_mod`, `patch_min`, `patch_max`) VALUES (@NPC_LOW_LEVEL_MINION_GUID+', Minions.guid, ', ', Minions.id, ', 0, 0, 0, ', Minions.map, ', ',Minions.position_x, ', ', Minions.position_y, ', ', Minions.position_z, ', ', Minions.orientation, ', ', @SPAWNTIME_MIN, ', ', @SPAWNTIME_MAX, ', ', @WANDER_DISTANCE, ', 100, 100, ', @MOVEMENT_TYPE, ', 0, 0, ', @PATCH_MIN, ', ', @PATCH_MAX, '); -- ', Minions.name, ' in ', Minions.areaname) creature_insert
 FROM Minions
 ORDER BY Minions.guid
