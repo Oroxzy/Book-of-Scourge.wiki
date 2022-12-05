@@ -1,6 +1,6 @@
 ### Recreating the event for VMaNGOS
 
-GameEvent 17 and spawns all Quest NPCs and GameObjects in Cities and Light's Hope Chapel.
+GameEvent 17 adds all Quest NPCs and GameObjects for Cities and Light's Hope Chapel to the Map.
 It also spawns the City attack NPCs and Bosses in Dungeons.
 
 ```cpp
