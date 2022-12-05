@@ -1,13 +1,17 @@
 
 ### Low Level Minions Respawn:
 
-Here i explain how i did the scourge invasion event low level minion respawn outside from the cities.
+Small guidance how i did the scourge invasion event low level minion respawn outside from the cities.
 
 ![WoWScrnShot_120422_124644](https://user-images.githubusercontent.com/357606/205488599-c3c43a49-8441-4ff4-af8b-168b248ad453.jpg)
 
-## 1. Required
-You should know how to sniff and parse them to an sql file.
-Killing all NPCs multiple times to get every single spawn point and more accurate respawn timers is very important to get the best result.
+## 1. Requirements
+* [HeidiSQL](https://www.heidisql.com/download.php)
+* [Notepad++](https://notepad-plus-plus.org/downloads/)
+* [WowPacketParser](https://github.com/ratkosrb/WowPacketParser)
+* [Ymir (Current Sniffer for Classic)](https://github.com/TrinityCore/ymir/releases)
+
+The knowledge how to sniff and parse sniffs to an sql file. If you already have some experience with heidisql would be useful.
 
 ## 2. Working with the gathered data
 In my case everything is in the database "scourge_low_level_minions". My VMaNGOS world database is "mangos".
