@@ -76,15 +76,15 @@ Because these mobs respawn in groups at the same time we add them to creature_gr
 
 We use the spawn time "unixtimems" column to partition the groups from each other.
 ```sql
--- create groups for low level minions since they spawn in groups
-SELECT CONCAT('INSERT INTO `creature_groups` (`leader_guid`, `member_guid`, `dist`, `angle`, `flags`) VALUES (@NPC_MOUTH_OF_KELTHUZAD_GUID+', MIN(Minions.guid) OVER(PARTITION BY Minions.unixtimems), ', @NPC_LOW_LEVEL_MINION_GUID+', Minions.guid, ', 0, 0, 8);') creature_insert
+-- Create groups for low level minions since they spawn in groups
+SELECT CONCAT('INSERT INTO `creature_groups` (`leader_guid`, `member_guid`, `dist`, `angle`, `flags`) VALUES (@NPC_LOW_LEVEL_MINION_GUID+', MIN(Minions.guid) OVER(PARTITION BY Minions.unixtimems), ', @NPC_LOW_LEVEL_MINION_GUID+', Minions.guid, ', 0, 0, 8);') creature_insert
 FROM Minions
 ORDER BY Minions.guid
 INTO OUTFILE 'C:/Users/Public/low_level_minions_groups.sql'
 ```
 Here we add always the lowest GUID from all npcs with the same spawn time "unixtimems" from table "minions" to the leader of the group.
 
-![grafik](https://user-images.githubusercontent.com/357606/205442751-b8cf2b29-7369-47e8-95ca-e79a82cd5995.png)
+![grafik](https://user-images.githubusercontent.com/357606/206401377-1640099e-5208-43cd-af20-7180e61c206f.png)
 
 That's it. Easy mode.
 
