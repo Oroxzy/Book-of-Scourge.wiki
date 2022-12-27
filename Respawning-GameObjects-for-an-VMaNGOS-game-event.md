@@ -29,3 +29,33 @@ INTO OUTFILE 'C:/Users/Public/hallows_end_gobjects.sql'
 You'll get this file in result which you can import with heidisql for example:
 
 ![grafik](https://user-images.githubusercontent.com/357606/209665425-6cfc3c89-a81b-4b5e-b3b5-85ef3ef16a88.png)
+
+But be careful, maybe there are several tables, in which some gameobjects guids are involved:
+* conditions
+* creature_ai_scripts
+* generic_scripts
+* pool_gameobject
+* gameobject_scripts
+* creature_movement_scripts
+* gossip_scripts
+* quest_start_scripts
+* quest_end_scripts
+
+For example search for a GameObject guid used by Hallow's End in generic_scripts:
+
+```sql
+SELECT generic_scripts.id, gameobject.guid, generic_scripts.target_param1, generic_scripts.target_param2, generic_scripts.target_type
+FROM gameobject
+JOIN generic_scripts ON
+    gameobject.guid = generic_scripts.datalong OR 
+    gameobject.guid = generic_scripts.datalong2 OR 
+    gameobject.guid = generic_scripts.datalong3 OR 
+    gameobject.guid = generic_scripts.datalong4 OR 
+    gameobject.guid = generic_scripts.target_param1 OR 
+    gameobject.guid = generic_scripts.target_param2
+WHERE gameobject.guid IN (
+    SELECT guid
+    FROM game_event_gameobject
+    WHERE game_event_gameobject.event = 12
+)
+```
