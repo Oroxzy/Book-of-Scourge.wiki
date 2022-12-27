@@ -10,6 +10,7 @@ You can find all massparse sql files here:
 Every GameObject yet in the vmangos world database used by Hallow's End (event 12):
 
 ```sql
+SET @GAME_EVENT = 12;
 SELECT gameobject.id, gameobject_template.name AS gobj_name, area_template.name AS zone_name, gameobject.map, gameobject.position_x, gameobject.position_y, gameobject.position_z, gameobject.orientation
 FROM gameobject
 JOIN gameobject_template ON gameobject.id = gameobject_template.entry
@@ -18,7 +19,7 @@ WHERE id IN (
     SELECT mangos.gameobject.id
     FROM mangos.game_event_gameobject
     JOIN mangos.gameobject ON mangos.gameobject.guid = mangos.game_event_gameobject.guid
-    WHERE mangos.game_event_gameobject.event = 12
+    WHERE mangos.game_event_gameobject.event = @GAME_EVENT
     GROUP BY mangos.gameobject.id
 )
 GROUP BY gameobject.id, gameobject.map, gameobject.position_x, gameobject.position_y, gameobject.position_z, gameobject.orientation
@@ -27,6 +28,7 @@ ORDER BY gameobject.zone_id, gameobject.id
 
 If you instead want a complete respawn as sql file use the following query.
 ```sql
+SET @GAME_EVENT = 12;
 SELECT CONCAT('INSERT INTO `gameobject` (`guid`, `id`, `map`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecsmin`, `spawntimesecsmax`, `animprogress`, `state`, `spawn_flags`, `visibility_mod`, `patch_min`, `patch_max`) VALUES (@GOBJ_EVENT_GUID+', ROW_NUMBER() OVER(ORDER BY gameobject.zone_id, gameobject.id), ', ', gameobject.id, ', ', gameobject.map, ', ',gameobject.position_x, ', ', gameobject.position_y, ', ', gameobject.position_z, ', ',gameobject.orientation, ', ', gameobject.rotation0, ', ', gameobject.rotation1, ', ',gameobject.rotation2, ', ',gameobject.rotation3, ', 120, 120, 100, ',gameobject.state, ', 0, 0, @PATCH_MIN, @PATCH_MAX); -- ', gameobject_template.name, ' in ', area_template.name, '.') gameobject_insert
 FROM gameobject
 JOIN gameobject_template ON gameobject.id = gameobject_template.entry
@@ -35,7 +37,7 @@ WHERE id IN (
     SELECT mangos.gameobject.id
     FROM mangos.game_event_gameobject
     JOIN mangos.gameobject ON mangos.gameobject.guid = mangos.game_event_gameobject.guid
-    WHERE mangos.game_event_gameobject.event = 12
+    WHERE mangos.game_event_gameobject.event = @GAME_EVENT
     GROUP BY mangos.gameobject.id
 )
 GROUP BY gameobject.id, gameobject.map, gameobject.position_x, gameobject.position_y, gameobject.position_z, gameobject.orientation
