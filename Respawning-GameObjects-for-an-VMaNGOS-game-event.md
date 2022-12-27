@@ -63,6 +63,7 @@ But be careful, maybe there are several tables, in which some gameobjects guids 
 For example search for a GameObject guid used by Hallow's End in generic_scripts:
 
 ```sql
+SET @GAME_EVENT = 12;
 SELECT generic_scripts.id, gameobject.guid, generic_scripts.target_param1, generic_scripts.target_param2, generic_scripts.target_type
 FROM gameobject
 JOIN generic_scripts ON
@@ -75,6 +76,6 @@ JOIN generic_scripts ON
 WHERE gameobject.guid IN (
     SELECT guid
     FROM game_event_gameobject
-    WHERE game_event_gameobject.event = 12
+    WHERE game_event_gameobject.event = @GAME_EVENT
 )
 ```
