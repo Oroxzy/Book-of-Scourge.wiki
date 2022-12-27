@@ -1,4 +1,4 @@
-There is a very simple way to perform a complete respawn for an existing game event like .
+There is a very simple way to perform a complete respawn for an existing game event.
 Let's assume you have a massparse db and a vmangos world db. Of course the same procedure is possible for creatures.
 
 ![grafik](https://user-images.githubusercontent.com/357606/209664876-1bb9bfab-b25b-469c-9759-ced96bd3adf3.png)
