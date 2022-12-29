@@ -1,8 +1,0 @@
-### How Civilians are reacting to the Flameshocker spawns.
-
-* They only react to spawning Flameshockers.
-* They don't react to the fellow Flameshockers from a Pallid Horror or Patchwork Terror.
-* They don't react if you pull a Flameshocker in LOS.
-
-
-
