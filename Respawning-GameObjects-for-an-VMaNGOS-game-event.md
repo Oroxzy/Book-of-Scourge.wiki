@@ -10,7 +10,15 @@ Every GameObject yet in the vmangos world database used by Hallow's End (event 1
 
 ```sql
 SET @GAME_EVENT = 12;
-SELECT gameobject.id, gameobject_template.name AS gobj_name, area_template.name AS zone_name, gameobject.map, gameobject.position_x, gameobject.position_y, gameobject.position_z, gameobject.orientation
+SELECT
+    gameobject.id,
+    gameobject_template.name AS gobj_name,
+    area_template.name AS zone_name,
+    gameobject.map,
+    gameobject.position_x,
+    gameobject.position_y,
+    gameobject.position_z,
+    gameobject.orientation
 FROM gameobject
 JOIN gameobject_template ON gameobject.id = gameobject_template.entry
 JOIN mangos.area_template ON gameobject.zone_id = area_template.entry
@@ -63,14 +71,23 @@ For example search for a GameObject guid used by Hallow's End in generic_scripts
 
 ```sql
 SET @GAME_EVENT = 12;
-SELECT generic_scripts.id, gameobject.guid, generic_scripts.target_param1, generic_scripts.target_param2, generic_scripts.target_type
+SELECT
+    generic_scripts.id,
+    gameobject.guid,
+    generic_scripts.datalong,
+    generic_scripts.datalong2,
+    generic_scripts.datalong3,
+    generic_scripts.datalong4,
+    generic_scripts.target_param1,
+    generic_scripts.target_param2,
+    generic_scripts.target_type
 FROM gameobject
 JOIN generic_scripts ON
-    gameobject.guid = generic_scripts.datalong OR 
-    gameobject.guid = generic_scripts.datalong2 OR 
-    gameobject.guid = generic_scripts.datalong3 OR 
-    gameobject.guid = generic_scripts.datalong4 OR 
-    gameobject.guid = generic_scripts.target_param1 OR 
+    gameobject.guid = generic_scripts.datalong OR
+    gameobject.guid = generic_scripts.datalong2 OR
+    gameobject.guid = generic_scripts.datalong3 OR
+    gameobject.guid = generic_scripts.datalong4 OR
+    gameobject.guid = generic_scripts.target_param1 OR
     gameobject.guid = generic_scripts.target_param2
 WHERE gameobject.guid IN (
     SELECT guid
