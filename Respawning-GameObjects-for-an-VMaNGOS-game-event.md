@@ -78,3 +78,25 @@ WHERE gameobject.guid IN (
     WHERE game_event_gameobject.event = @GAME_EVENT
 )
 ```
+As for creatures you should also check the npc_gossip table to make sure there are not any guids involved.
+
+```sql
+SET @GAME_EVENT = 2;
+SELECT
+    npc_gossip.textid,
+    creature.guid,
+    creature.id,
+    creature_template.name,
+    creature.map,
+    creature.position_x,
+    creature.position_y,
+    creature.position_z
+FROM creature
+JOIN npc_gossip ON creature.guid = npc_gossip.npc_guid
+JOIN creature_template ON creature_template.entry = creature.id
+WHERE creature.guid IN (
+    SELECT guid
+    FROM game_event_creature
+    WHERE game_event_creature.event = @GAME_EVENT
+)
+```
