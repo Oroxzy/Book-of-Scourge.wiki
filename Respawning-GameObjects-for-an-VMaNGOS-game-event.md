@@ -100,16 +100,43 @@ As for creatures you should also check the npc_gossip table to make sure there a
 ```sql
 SET @GAME_EVENT = 2;
 SELECT
-    npc_gossip.textid,
-    creature.guid,
-    creature.id,
+    npc_gossip.textid AS npc_gossip_textid,
+    gossip_menu.entry AS gossip_menu_entry,
+    creature.guid AS creature_guid,
+    creature.id AS creature_entry,
     creature_template.name,
     creature.map,
     creature.position_x,
     creature.position_y,
-    creature.position_z
+    creature.position_z,
+    npc_text.BroadcastTextID0,
+    npc_text.BroadcastTextID1,
+    npc_text.BroadcastTextID2,
+    npc_text.BroadcastTextID3,
+    npc_text.BroadcastTextID4,
+    npc_text.BroadcastTextID5,
+    npc_text.BroadcastTextID6,
+    npc_text.BroadcastTextID7,
+    IF ( (npc_text.BroadcastTextID0 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID0), 0) AS Broadcast_male_text0,
+    IF ( (npc_text.BroadcastTextID0 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID0), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID1 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID1), 0) AS Broadcast_male_text1,
+    IF ( (npc_text.BroadcastTextID1 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID1), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID2 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID2), 0) AS Broadcast_male_text2,
+    IF ( (npc_text.BroadcastTextID2 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID2), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID3 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID3), 0) AS Broadcast_male_text3,
+    IF ( (npc_text.BroadcastTextID3 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID3), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID4 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID4), 0) AS Broadcast_male_text4,
+    IF ( (npc_text.BroadcastTextID4 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID4), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID5 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID5), 0) AS Broadcast_male_text5,
+    IF ( (npc_text.BroadcastTextID5 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID5), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID6 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID6), 0) AS Broadcast_male_text6,
+    IF ( (npc_text.BroadcastTextID6 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID6), 0) AS Broadcast_female_text0,
+    IF ( (npc_text.BroadcastTextID7 > 0), (SELECT male_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID7), 0) AS Broadcast_male_text7,
+    IF ( (npc_text.BroadcastTextID7 > 0), (SELECT female_text FROM broadcast_text WHERE entry = npc_text.BroadcastTextID7), 0) AS Broadcast_female_text0
 FROM creature
 JOIN npc_gossip ON creature.guid = npc_gossip.npc_guid
+JOIN npc_text ON npc_gossip.textid = npc_text.id
+JOIN gossip_menu ON npc_gossip.textid = gossip_menu.text_id
 JOIN creature_template ON creature_template.entry = creature.id
 WHERE creature.guid IN (
     SELECT guid
